@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniyal Javadia - LinkedIn Premium Banner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #000;
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    padding: 20px;
+  }
+
+  .banner {
+    width: 1584px;
+    max-width: 100%;
+    height: 396px;
+    background: linear-gradient(135deg, #0a0a1a 0%, #0d0f28 45%, #0c152f 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(0, 150, 255, 0.15);
+  }
+
+  /* Subtle moving gradient orbs */
+  .orb1, .orb2, .orb3 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    z-index: 1;
+  }
+  .orb1 {
+    width: 500px; height: 500px;
+    background: #0066cc;
+    top: -150px; right: -150px;
+    animation: float1 8s ease-in-out infinite;
+  }
+  .orb2 {
+    width: 400px; height: 400px;
+    background: #00aaff;
+    bottom: -120px; left: -120px;
+    animation: float2 10s ease-in-out infinite;
+  }
+  .orb3 {
+    width: 300px; height: 300px;
+    background: #00ffff;
+    top: 50%; left: 60%;
+    transform: translateY(-50%);
+    opacity: 0.2;
+    animation: float3 12s ease-in-out infinite;
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, 20px); }
+  }
+  
+  @keyframes float2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-15px, -15px); }
+  }
+  
+  @keyframes float3 {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-50%) translateX(20px); }
+  }
+
+  /* Main content – left side */
+  .content {
+    position: absolute;
+    left: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 3;
+    width: 65%;
+  }
+
+  .profile-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #00aaff;
+    box-shadow: 0 0 30px rgba(0, 170, 255, 0.7);
+    transition: all 0.3s ease;
+  }
+
+  .photo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0, 170, 255, 0.9);
+  }
+
+  .name-title-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .name {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #00aaff, #00ffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .headline {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    color: #a0d2ff;
+    margin-bottom: 16px;
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+    max-width: 90%;
+  }
+
+  .skill {
+    background: rgba(0, 170, 255, 0.1);
+    color: #00aaff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(0, 170, 255, 0.3);
+    transition: all 0.2s ease;
+  }
+
+  .skill:hover {
+    background: rgba(0, 170, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 170, 255, 0.2);
+  }
+
+  .contact {
+    display: flex;
+    gap: 30px;
+    font-size: 16px;
+    font-weight: 500;
+    flex-wrap: wrap;
+  }
+
+  .contact div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .contact div:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .contact i {
+    color: #00aaff;
+    font-size: 18px;
+  }
+
+  /* Right side for LinkedIn branding */
+  .linkedin-side {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .linkedin-logo {
+    font-size: 40px;
+    color: #0a66c2;
+    margin-bottom: 20px;
+  }
+
+  .big {
+    font-size: 120px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0, 170, 255, 0.15);
+    opacity: 0.4;
+    user-select: none;
+    pointer-events: none;
+    line-height: 1;
+    margin-bottom: 15px;
+  }
+
+  .linkedin-text {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(10, 102, 194, 0.2);
+    padding: 10px 25px;
+    border-radius: 8px;
+    border-left: 4px solid #0a66c2;
+  }
+
+  /* Bottom glow line */
+  .glow {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0066cc, #00aaff, #00ffff, #00aaff, #0066cc);
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.7);
+    z-index: 2;
+  }
+
+  /* LinkedIn specific badge */
+  .linkedin-badge {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: rgba(10, 102, 194, 0.15);
+    color: #a0d2ff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(10, 102, 194, 0.4);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 1200px) {
+    .banner {
+      height: 350px;
+    }
+    
+    .content {
+      left: 50px;
+      width: 70%;
+    }
+    
+    .name {
+      font-size: 42px;
+    }
+    
+    .big {
+      font-size: 100px;
+    }
+    
+    .linkedin-side {
+      right: 40px;
+    }
+  }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<div class="banner">
+  <div class="orb1"></div>
+  <div class="orb2"></div>
+  <div class="orb3"></div>
+
+  <div class="linkedin-badge">
+    <i class="fab fa-linkedin"></i> LinkedIn Profile
+  </div>
+
+  <div class="content">
+    <div class="profile-container">
+      <img src="DaniyalJavadia.JPG" class="photo" 
+           onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80'">
+      
+      <div class="name-title-container">
+        <h1 class="name">Daniyal Javadia</h1>
+        <div class="headline">Full Stack Web & Mobile Developer</div>
+        <div class="subtitle">Building scalable solutions with modern technologies</div>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="skill">React Vite</div>
+      <div class="skill">Laravel & PHP</div>
+      <div class="skill">Flutter & Dart</div>
+      <div class="skill">ASP.NET Core</div>
+      <div class="skill">Node.js & Express</div>
+      <div class="skill">UI/UX Design</div>
+      <div class="skill">Figma </div>
+      <div class="skill">MongoDB , MySQL & SQL</div>
+      <div class="skill">REST APIs</div>
+    </div>
+
+    <div class="contact">
+      <div><i class="fas fa-envelope"></i> daniyaljavadiaworks@gmail.com</div>
+      <div><i class="fas fa-phone"></i> +92 3323782768</div>
+      <div><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</div>
+    </div>
+  </div>
+
+  <div class="linkedin-side">
+    <div class="linkedin-logo">
+      <i class="fab fa-linkedin"></i>
+    </div>
+    <div class="big">DEVELOPER</div>
+    <div class="linkedin-text">Open to new opportunities</div>
+  </div>
+  
+  <div class="glow"></div>
+</div>
+
+</body>
+</html>
